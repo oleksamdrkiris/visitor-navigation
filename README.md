@@ -2,7 +2,7 @@
 
 A company welcome page for visitors. One screen contains the official Siechnice logo, five language choices and four destinations. Each destination is a native link directly to Google Maps directions. No editor, account, tabs, search, intermediate destination screen, QR generator or local location drafts are part of the guest experience.
 
-Public entry: https://oleksamdrkiris.github.io/visitor-navigation/welcome.html
+Public entry: https://oleksamdrkiris.github.io/visitor-navigation/visit.html
 
 The single printed QR continues to use the permanent root address: https://oleksamdrkiris.github.io/visitor-navigation/
 
@@ -29,3 +29,7 @@ After the first successful online visit, the service worker saves the guest page
 The first visit requires connectivity. Google Maps offline driving separately requires a downloaded area covering the route. Google walking directions do not work offline. Internal roads, vehicle access and the exact approach to entrances require an on-site check. This page opens Google Maps and does not provide its own map or turn-by-turn navigation.
 
 Brand SVGs and the Noto Sans font are in `assets`; the font license is `assets/OFL.txt`. Installation icons use the original company mark. When releasing code changes, update the service worker cache version and URLs of modified resources.
+
+## Live 3D welcome scene
+
+The decorative WebGL scene is built in scene.mjs with locally hosted Three.js 0.180.0 (MIT). It contains eight connected industrial glass roof bays, crop rows and volumetric tomatoes. The camera, tomatoes and leaves animate using elapsed time. Rendering pauses offscreen or in hidden tabs, pixel ratio is capped at 1.5, and reduced-motion preferences are respected. Route links load independently. All 3D modules are saved by the service worker for subsequent offline visits. This is a stylized illustration, not a surveyed plan of the site. No generated bitmap is used in the scene.

@@ -1,5 +1,5 @@
-import {validateData,mapsUrl} from './core.mjs?v=11';
-import {t,translatePage,setLanguage,getLanguage} from './i18n.mjs?v=11';
+import {validateData,mapsUrl} from './core.mjs?v=12';
+import {t,translatePage,setLanguage,getLanguage} from './i18n.mjs?v=12';
 
 const places=document.querySelector('#places');
 let data={version:1,locations:[]};
@@ -33,6 +33,8 @@ function syncLanguage(){
 }
 for(const button of document.querySelectorAll('[data-language]'))button.onclick=()=>{setLanguage(button.dataset.language);syncLanguage();};
 syncLanguage();
+// Decorative real-time 3D loads independently of the visitor's route links.
+import('./scene.mjs?v=12').catch(()=>{});
 try{
  const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),6000);
  let response;try{response=await fetch('./locations.json',{cache:'no-store',signal:controller.signal});}finally{clearTimeout(timeout);}
@@ -41,4 +43,4 @@ try{
 }catch{const notice=document.querySelector('#notice');notice.textContent=t('Не удалось загрузить список мест. Попробуйте открыть приложение при наличии связи.');notice.hidden=false;}
 loading=false;render();
 // Guests only see published destinations. Old local editor drafts are never read.
-if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=11').catch(()=>{});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=12').catch(()=>{});

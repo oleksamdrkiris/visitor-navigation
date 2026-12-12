@@ -1,13 +1,14 @@
-importScripts('./validation.js?v=11');
+importScripts('./validation.js?v=12');
 const {validateData} = globalThis.SiteNavigatorData;
-const CACHE = 'visitor-navigation-v11';
+const CACHE = 'visitor-navigation-v12';
 const scope = self.registration.scope;
 const locationsUrl = new URL('locations.json', scope).href;
 const shellUrl = new URL('index.html', scope).href;
-const FILES = ['./', './index.html', './style.css?v=11', './app.js?v=11', './core.mjs?v=11',
-  './validation.js?v=11', './i18n.mjs?v=11', './icon-192.png',
+const FILES = ['./', './index.html', './style.css?v=12', './app.js?v=12', './core.mjs?v=12',
+  './validation.js?v=12', './i18n.mjs?v=12', './icon-192.png',
   './icon-512.png', './manifest.webmanifest', './assets/company-logo.svg', './assets/company-mark.svg',
-  './assets/NotoSans-Variable.ttf', './qr/print.html', './qr/app.svg', './qr/app.png'];
+  './assets/NotoSans-Variable.ttf', './qr/print.html', './qr/app.svg', './qr/app.png',
+  './scene.mjs?v=12', './vendor/three.module.js', './vendor/three.core.js'];
 
 async function loadLocations() {
   const controller = new AbortController();
@@ -57,8 +58,11 @@ self.addEventListener('fetch', event => {
     const cache = await caches.open(CACHE);
     // QR links and bookmarked query strings all use the same complete app shell.
     const appPath = new URL('./', scope).pathname;
-    const isAppPage = url.pathname === appPath || url.pathname === new URL(shellUrl).pathname || url.pathname === new URL('welcome.html',scope).pathname;
+    const isAppPage = url.pathname === appPath || ['index.html','welcome.html','visit.html'].some(path=>url.pathname===new URL(path,scope).pathname);
     if (event.request.mode === 'navigate' && isAppPage) {
+      const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),1500);
+      try{const response=await fetch(event.request,{cache:'no-store',signal:controller.signal});if(response.ok&&response.headers.get('content-type')?.includes('text/html'))return response;}catch{}
+      finally{clearTimeout(timeout);}
       const shell = await cache.match(shellUrl);
       if (shell) return shell;
     }
