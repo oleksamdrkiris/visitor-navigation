@@ -28,6 +28,13 @@ test('All twenty language/destination combinations preserve the exact route coor
   for(const place of data.locations)assert.ok(html.includes('destination='+place.lat+'%2C'+place.lng));
  }
 });
+test('Dollar signs in owner content remain literal during template rendering',()=>{
+ const next={version:1,locations:[{id:'gate',name:'Gate $& $$',lat:51,lng:17}]};
+ const html=renderGuestPage(template,next);
+ assert.equal((html.match(/<a class="destination"/g)||[]).length,1);
+ const inline=html.match(/id="initial-locations">([\s\S]*?)<\/script>/)[1];
+ assert.equal(JSON.parse(inline).locations[0].name,'Gate $& $$');
+});
 test('An invalid or empty destination publication cannot replace the working site',()=>{
  assert.throws(()=>renderGuestPage(template,{version:1,locations:[]}));
  assert.throws(()=>renderGuestPage(template,{version:1,locations:[{...data.locations[0],lat:100}]}));
