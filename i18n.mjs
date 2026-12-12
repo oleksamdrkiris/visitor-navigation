@@ -1,5 +1,6 @@
 const languages=['pl','uk','en','de','es'];
 const rows=[
+['IT · Легализация · Рекрутация','IT · Legalizacja · Rekrutacja','IT · Легалізація · Рекрутинг','IT · Legalisation · Recruitment','IT · Legalisierung · Recruiting','IT · Legalización · Reclutamiento'],
 ['Язык','Język','Мова','Language','Sprache','Idioma'],
 ['ДОБРО ПОЖАЛОВАТЬ','WITAMY W SIECHNICACH','ЛАСКАВО ПРОСИМО','WELCOME TO SIECHNICE','WILLKOMMEN IN SIECHNICE','BIENVENIDO A SIECHNICE'],
 ['Куда вам нужно?','Dokąd chcesz dotrzeć?','Куди вам потрібно?','Where are you heading?','Wohin möchten Sie?','¿Adónde quieres ir?'],
