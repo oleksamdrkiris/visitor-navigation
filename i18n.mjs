@@ -1,5 +1,13 @@
 // Each row: source text, Polish, Ukrainian, English, German, Spanish.
 const rows=[
+['Места назначения','Miejsca docelowe','Місця призначення','Destinations','Ziele','Destinos'],
+['Места','Miejsca','Місця','Destinations','Ziele','Destinos'],
+['Информация','Informacje','Інформація','Information','Information','Información'],
+['Показать маршрут','Pokaż trasę','Показати маршрут','Show directions','Route anzeigen','Ver ruta'],
+['Начать маршрут','Rozpocznij trasę','Почати маршрут','Start directions','Route starten','Iniciar ruta'],
+['Точная точка назначения','Dokładny punkt docelowy','Точна точка призначення','Exact destination pin','Genauer Zielpunkt','Punto de destino exacto'],
+['Точка отмечена на карте. Откройте маршрут, чтобы добраться до выбранного места.','Punkt jest zaznaczony na mapie. Otwórz trasę, aby dotrzeć do wybranego miejsca.','Точку позначено на карті. Відкрийте маршрут, щоб дістатися вибраного місця.','The destination is pinned on the map. Open directions to get there.','Das Ziel ist auf der Karte markiert. Öffnen Sie die Route, um dorthin zu gelangen.','El destino está marcado en el mapa. Abre la ruta para llegar.'],
+['Маршрут откроется в Google Картах','Trasa otworzy się w Mapach Google','Маршрут відкриється в Google Картах','Directions will open in Google Maps','Die Route wird in Google Maps geöffnet','La ruta se abrirá en Google Maps'],
 ['Язык','Język','Мова','Language','Sprache','Idioma'],
 ['Навигатор территории','Nawigacja po obiekcie','Навігатор території','Site navigator','Geländenavigation','Navegación del recinto'],
 ['Найдите нужный вход','Znajdź właściwe wejście','Знайдіть потрібний вхід','Find the right entrance','Den richtigen Eingang finden','Encuentra la entrada correcta'],
@@ -64,4 +72,27 @@ const source=new Map();for(const row of rows)for(const text of row)if(!source.ha
 export const getLanguage=()=>language;
 export function t(text){return source.get(text)?.[languages.indexOf(language)+1]??text;}
 export function setLanguage(value){if(languages.includes(value)){language=value;try{localStorage.setItem('visitor-language',value);}catch{}document.documentElement.lang=value;}}
-export function translatePage(){document.documentElement.lang=language;const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);while(walker.nextNode()){const n=walker.currentNode;if(['SCRIPT','STYLE','OPTION'].includes(n.parentElement?.tagName))continue;const text=n.textContent.trim();if(source.has(text))n.textContent=n.textContent.replace(text,t(text));}for(const n of document.querySelectorAll('[placeholder]'))n.placeholder=t(n.placeholder);document.title=t('Навигатор территории');}
+const textSources = new WeakMap();
+const attributeSources = new WeakMap();
+export function translatePage(){
+  document.documentElement.lang=language;
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  while(walker.nextNode()){
+    const node=walker.currentNode;
+    if(['SCRIPT','STYLE','OPTION'].includes(node.parentElement?.tagName))continue;
+    const current=node.textContent.trim();
+    if(!textSources.has(node)&&source.has(current))textSources.set(node,source.get(current)[0]);
+    if(textSources.has(node))node.textContent=node.textContent.replace(current,t(textSources.get(node)));
+  }
+  for(const node of document.querySelectorAll('[placeholder],[aria-label]')){
+    if(!attributeSources.has(node))attributeSources.set(node,{});
+    const originals=attributeSources.get(node);
+    for(const attribute of ['placeholder','aria-label']){
+      const current=node.getAttribute(attribute);
+      if(current===null)continue;
+      if(!originals[attribute])originals[attribute]=source.get(current)?.[0]??current;
+      node.setAttribute(attribute,t(originals[attribute]));
+    }
+  }
+  document.title=t('Навигатор территории');
+}
