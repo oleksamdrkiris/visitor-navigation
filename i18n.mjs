@@ -1,5 +1,7 @@
 // Each row: source text, Polish, Ukrainian, English, German, Spanish.
 const rows=[
+['Загружаем места…','Wczytywanie miejsc…','Завантажуємо місця…','Loading destinations…','Ziele werden geladen…','Cargando destinos…'],
+['Один QR для всего объекта. Откройте приложение, выберите язык и нужное место.','Jeden kod QR dla całego obiektu. Otwórz aplikację, wybierz język i miejsce.','Один QR для всього об’єкта. Відкрийте застосунок, виберіть мову й потрібне місце.','One QR code for the whole site. Open the app, choose your language and destination.','Ein QR-Code für das gesamte Gelände. Öffnen Sie die App und wählen Sie Sprache und Ziel.','Un QR para todo el recinto. Abre la aplicación, elige el idioma y el destino.'],
 ['Места назначения','Miejsca docelowe','Місця призначення','Destinations','Ziele','Destinos'],
 ['Места','Miejsca','Місця','Destinations','Ziele','Destinos'],
 ['Информация','Informacje','Інформація','Information','Information','Información'],

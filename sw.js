@@ -1,9 +1,71 @@
-const CACHE='visitor-navigation-v7';
-const FILES=['./','./index.html','./style.css?v=7','./app.js?v=7','./core.mjs?v=4','./i18n.mjs?v=7','./vendor/qrcode.js?v=4','./icon.svg','./icon-192.png','./icon-512.png','./manifest.webmanifest','./locations.json','./assets/company-logo.svg','./assets/company-mark.svg','./assets/NotoSans-Variable.ttf'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(new URL(f,self.registration.scope),{cache:'reload'})))).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('visitor-navigation-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('message',e=>{if(e.data?.type==='CHECK_READY')e.waitUntil(caches.open(CACHE).then(async c=>{const ready=(await Promise.all(FILES.map(f=>c.match(new URL(f,self.registration.scope).href)))).every(Boolean);e.ports[0]?.postMessage({ready});}));});
-self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==self.location.origin||!u.href.startsWith(self.registration.scope))return;
- if(u.pathname.endsWith('/locations.json')){e.respondWith((async()=>{const c=await caches.open(CACHE);try{const r=await fetch(e.request);if(!r.ok)throw Error();const d=await r.clone().json();if(d.version!==1||!Array.isArray(d.locations))throw Error();await c.put(e.request,r.clone());return r;}catch{const saved=await c.match(e.request);return saved||Response.error();}})());return;}
- e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).catch(()=>e.request.mode==='navigate'?caches.match('./index.html'):Response.error())));
+importScripts('./validation.js?v=9');
+const {validateData} = globalThis.SiteNavigatorData;
+const CACHE = 'visitor-navigation-v9';
+const scope = self.registration.scope;
+const locationsUrl = new URL('locations.json', scope).href;
+const shellUrl = new URL('index.html', scope).href;
+const FILES = ['./', './index.html', './style.css?v=9', './app.js?v=9', './core.mjs?v=9',
+  './validation.js?v=9', './i18n.mjs?v=9', './vendor/qrcode.js?v=4', './icon.svg', './icon-192.png',
+  './icon-512.png', './manifest.webmanifest', './assets/company-logo.svg', './assets/company-mark.svg',
+  './assets/NotoSans-Variable.ttf', './qr/print.html', './qr/app.svg', './qr/app.png'];
+
+async function loadLocations() {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 3500);
+  try {
+    const response = await fetch(locationsUrl, {cache: 'no-store', signal: controller.signal});
+    if (!response.ok) throw Error('Locations unavailable');
+    const data = validateData(await response.json());
+    return new Response(JSON.stringify(data), {headers: {'Content-Type': 'application/json; charset=utf-8'}});
+  } finally { clearTimeout(timeout); }
+}
+self.addEventListener('install', event => event.waitUntil((async () => {
+  const cache = await caches.open(CACHE);
+  await cache.addAll(FILES.map(file => new Request(new URL(file, scope), {cache: 'reload'})));
+  // A malformed publication must never replace a previously working installation.
+  await cache.put(locationsUrl, await loadLocations());
+  await self.skipWaiting();
+})()));
+self.addEventListener('activate', event => event.waitUntil((async () => {
+  const keys = await caches.keys();
+  await Promise.all(keys.filter(key => key.startsWith('visitor-navigation-') && key !== CACHE).map(key => caches.delete(key)));
+  await self.clients.claim();
+})()));
+self.addEventListener('message', event => {
+  if (event.data?.type !== 'CHECK_READY') return;
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    const saved = await Promise.all([...FILES.map(file => new URL(file, scope).href), locationsUrl].map(url => cache.match(url)));
+    event.ports[0]?.postMessage({ready: saved.every(Boolean)});
+  })());
+});
+self.addEventListener('fetch', event => {
+  const url = new URL(event.request.url);
+  if (event.request.method !== 'GET' || url.origin !== self.location.origin || !url.href.startsWith(scope)) return;
+  if (url.pathname === new URL(locationsUrl).pathname) {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE);
+      try {
+        const response = await loadLocations();
+        await cache.put(locationsUrl, response.clone());
+        return response;
+      } catch { return (await cache.match(locationsUrl)) || Response.error(); }
+    })());
+    return;
+  }
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    // QR links and bookmarked query strings all use the same complete app shell.
+    const appPath = new URL('./', scope).pathname;
+    const isAppPage = url.pathname === appPath || url.pathname === new URL(shellUrl).pathname;
+    if (event.request.mode === 'navigate' && isAppPage) {
+      const shell = await cache.match(shellUrl);
+      if (shell) return shell;
+    }
+    const isPrintPage = url.pathname === new URL('qr/print.html', scope).pathname;
+    const saved = await cache.match(event.request, {ignoreSearch: isPrintPage});
+    if (saved) return saved;
+    try { return await fetch(event.request); }
+    catch { return Response.error(); }
+  })());
 });

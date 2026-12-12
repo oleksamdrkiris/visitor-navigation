@@ -1,5 +1,5 @@
-import {validateData, mapsUrl, publicLink} from './core.mjs?v=4';
-import {t, translatePage, setLanguage, getLanguage} from './i18n.mjs?v=7';
+import {validateData, mapsUrl, publicLink} from './core.mjs?v=9';
+import {t, translatePage, setLanguage, getLanguage} from './i18n.mjs?v=9';
 
 const $ = selector => document.querySelector(selector);
 const form = $('#placeForm');
@@ -7,7 +7,7 @@ const APP_URL = 'https://oleksamdrkiris.github.io/visitor-navigation/';
 let data = {version: 1, locations: []};
 let published = data;
 let currentSection = 'places';
-let qrId = '', qrBlob = '', installPrompt;
+let qrBlob = '', installPrompt;
 
 function el(tag, text, className) {
   const node = document.createElement(tag);
@@ -61,6 +61,8 @@ function showSection(section) {
   $('#editor').hidden = true;
   showDetail();
   window.scrollTo({top: 0, behavior: 'instant'});
+  const heading = document.querySelector(section === 'info' ? '#information h1' : '.hero h1');
+  heading.setAttribute('tabindex', '-1'); heading.focus({preventScroll: true});
 }
 function render() {
   const root = $('#places');
@@ -78,7 +80,7 @@ function render() {
       location.hash = new URLSearchParams({place: place.id});
     }, 'destination');
     const label = el('span', null, 'destination-label');
-    label.append(el('h2', place.name), el('p', 'Показать маршрут'));
+    label.append(el('strong', place.name, 'destination-name'), el('span', 'Показать маршрут', 'destination-caption'));
     const arrow = icon('chevron'); arrow.classList.add('chevron');
     button.append(marker(place.id), label, arrow);
     root.append(button);
@@ -87,7 +89,7 @@ function render() {
   for (const place of data.locations) {
     const row = el('div', null, 'edit-row');
     row.append(el('span', place.name), action('Изменить', () => edit(place), 'quiet'),
-      action('QR', () => openQr(place.id), 'quiet'), action('Удалить', () => {
+      action('Удалить', () => {
         if (confirm(t('Удалить это место из черновика?'))) {
           try { save({...data, locations: data.locations.filter(item => item.id !== place.id)}); }
           catch { notice('Проверьте данные: название, координаты, размер фото и формат файла.'); }
@@ -130,8 +132,7 @@ function showDetail() {
   box.append(el('p', instructions, 'instructions'));
   const link = el('a', 'Начать маршрут', 'button route-button');
   link.href = mapsUrl(place); link.target = '_blank'; link.rel = 'noopener';
-  box.append(link, el('p', 'Маршрут откроется в Google Картах', 'maps-caption'),
-    action('QR этого места', () => openQr(place.id), 'quiet detail-qr'));
+  box.append(link, el('p', 'Маршрут откроется в Google Картах', 'maps-caption'));
   detail.append(box);
 }
 function save(next) {
@@ -148,15 +149,13 @@ function download(name, content, type) {
   const link = el('a'); link.href = url; link.download = name; link.click();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
-function openQr(id = '') {
-  qrId = id;
-  $('#qrTitle').textContent = id ? 'QR: ' + t(data.locations.find(place => place.id === id).name) : t('QR приложения');
-  $('#publicUrl').value = APP_URL;
+function openQr() {
+  $('#qrTitle').textContent = t('QR приложения');
   $('#qrDialog').showModal(); makeQr();
 }
 function makeQr() {
   try {
-    const url = publicLink($('#publicUrl').value, qrId);
+    const url = publicLink(APP_URL);
     const qr = window.qrcode(0, 'M'); qr.addData(url, 'Byte'); qr.make();
     const svg = qr.createSvgTag({cellSize: 6, margin: 24, scalable: true});
     $('#qrImage').innerHTML = svg;
@@ -207,9 +206,13 @@ $('#reset').onclick = () => {
     localStorage.removeItem('visitor-draft-v1'); data = published; form.reset(); notice('Показан опубликованный список.'); render();
   }
 };
-$('#qrMain').onclick = () => openQr(); $('#makeQr').onclick = makeQr;
+$('#qrMain').onclick = () => openQr();
 $('#closeQr').onclick = () => $('#qrDialog').close();
-window.onhashchange = () => { currentSection = 'places'; $('#editor').hidden = true; showDetail(); window.scrollTo({top: 0, behavior: 'instant'}); };
+window.onhashchange = () => {
+  currentSection = 'places'; $('#editor').hidden = true; showDetail(); window.scrollTo({top: 0, behavior: 'instant'});
+  const heading = document.querySelector('#detail h1:not([hidden])') || document.querySelector('.hero h1');
+  if (heading) { heading.setAttribute('tabindex', '-1'); heading.focus({preventScroll: true}); }
+};
 for (const button of document.querySelectorAll('[data-language]')) button.onclick = () => changeLanguage(button.dataset.language);
 $('#language').onchange = event => changeLanguage(event.target.value);
 window.addEventListener('beforeinstallprompt', event => { event.preventDefault(); installPrompt = event; $('#install').hidden = false; });
@@ -217,7 +220,7 @@ $('#install').onclick = async () => { if (installPrompt) { await installPrompt.p
 async function offline() {
   if (!('serviceWorker' in navigator)) { $('#status').textContent = t('Браузер не поддерживает офлайн-сохранение'); return; }
   try {
-    await navigator.serviceWorker.register('./sw.js?v=7'); await navigator.serviceWorker.ready;
+    const registration = await navigator.serviceWorker.register('./sw.js?v=9');
     const check = () => {
       const worker = navigator.serviceWorker.controller;
       if (!worker) { $('#status').textContent = t('Подготовка офлайн-доступа…'); return; }
@@ -230,14 +233,27 @@ async function offline() {
     };
     navigator.serviceWorker.addEventListener('controllerchange', check);
     window.addEventListener('online', check); window.addEventListener('offline', check); check();
+    const installing = registration.installing;
+    if (installing) installing.addEventListener('statechange', () => {
+      if (installing.state === 'redundant' && !navigator.serviceWorker.controller) $('#status').textContent = t('Офлайн-сохранение недоступно');
+    });
   } catch { $('#status').textContent = t('Офлайн-сохранение недоступно'); }
 }
+syncLanguage(); translatePage();
+$('#places').setAttribute('aria-busy', 'true');
+$('#places').append(el('div', 'Загружаем места…', 'empty'));
 try {
-  const response = await fetch('./locations.json', {cache: 'no-store'}); if (!response.ok) throw Error('Unavailable');
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 6000);
+  let response;
+  try { response = await fetch('./locations.json', {cache: 'no-store', signal: controller.signal}); }
+  finally { clearTimeout(timeout); }
+  if (!response.ok) throw Error('Unavailable');
   published = validateData(await response.json()); data = published;
 } catch { notice('Не удалось загрузить список мест. Попробуйте открыть приложение при наличии связи.'); }
 try {
   const stored = localStorage.getItem('visitor-draft-v1');
   if (stored) { data = validateData(JSON.parse(stored)); notice('Показан местный черновик. Для публикации скачайте locations.json.'); }
 } catch { notice('Местный черновик недоступен. Показан опубликованный список.'); }
-syncLanguage(); translatePage(); render(); offline();
+$('#places').removeAttribute('aria-busy');
+render(); offline();

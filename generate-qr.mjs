@@ -1,28 +1,21 @@
 import {readFile, mkdir, writeFile} from 'node:fs/promises';
 import vm from 'node:vm';
-import {validateData, publicLink} from './core.mjs';
+import {publicLink} from './core.mjs';
 
 const base = publicLink('https://oleksamdrkiris.github.io/visitor-navigation/');
 const context = {};
 vm.createContext(context);
 vm.runInContext(await readFile('vendor/qrcode.js', 'utf8'), context);
-const data = validateData(JSON.parse(await readFile('locations.json', 'utf8')));
 await mkdir('qr', {recursive: true});
-const titles = {
-  sekretariat: ['Biuro / sekretariat', 'Бюро / секретаріат', 'Office / reception', 'Büro / Sekretariat', 'Oficina / secretaría'],
-  kadry: ['Kadry', 'Відділ кадрів', 'Human resources', 'Personalabteilung', 'Recursos humanos'],
-  'logistyka-sortownia': ['Logistyka / sortownia', 'Логістика / сортувальня', 'Logistics / sorting facility', 'Logistik / Sortieranlage', 'Logística / clasificación'],
-  'ochrona-roslin': ['Ochrona roślin', 'Захист рослин', 'Plant protection', 'Pflanzenschutz', 'Protección vegetal']
-};
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 let cards = '';
-for (const place of [{id: '', name: 'Dokąd chcesz dotrzeć?'}, ...data.locations]) {
-  const link = publicLink(base, place.id), qr = context.qrcode(0, 'M');
+for (const place of [{name: 'Dokąd chcesz dotrzeć?'}]) {
+  const link = publicLink(base), qr = context.qrcode(0, 'M');
   qr.addData(link, 'Byte'); qr.make();
   const svg = qr.createSvgTag({cellSize: 8, margin: 32, scalable: true});
-  const filename = place.id || 'app';
+  const filename = 'app';
   await writeFile(`qr/${filename}.svg`, svg);
-  const labels = titles[place.id] || [place.name, 'Куди вам потрібно?', 'Where do you need to go?', 'Wohin möchten Sie?', '¿Adónde necesitas ir?'];
+  const labels = [place.name, 'Куди вам потрібно?', 'Where do you need to go?', 'Wohin möchten Sie?', '¿Adónde necesitas ir?'];
   cards += `<section><header><img class="company-brand" src="../assets/company-logo.svg" alt="Siechnice — zaufaj naturze"><div>NAWIGACJA PO OBIEKCIE<small>SITE NAVIGATOR · SIECHNICE</small></div></header>
     <h1>${escape(labels[0])}</h1><p class="names">${labels.slice(1).map(escape).join(' · ')}</p>
     <img class="qr" src="${filename}.svg" alt="QR: ${escape(labels[0])}">
@@ -40,4 +33,4 @@ await writeFile('qr/print.html', `<!doctype html><html lang="pl"><meta charset="
   .note{font-size:10px;line-height:1.6;color:#53645d;border-top:1px solid #d7e0dc;padding-top:16px;margin-top:20px}
   @media print{body{background:white;padding:0}section{margin:0;min-height:250mm;padding:20px 25px}.qr{width:270px}}@media screen and (max-width:500px){body{padding:10px}section{padding:24px 18px;min-height:0}header{gap:15px}header>div{font-size:10px}h1{font-size:25px}}
   </style>${cards}</html>`);
-console.log('Generated 5 branded QR SVGs and multilingual print sheets');
+console.log('Generated the single branded app QR and one multilingual print sheet');
