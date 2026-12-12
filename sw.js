@@ -1,5 +1,5 @@
-const CACHE='visitor-navigation-v2';
-const FILES=['./','./index.html','./style.css','./language.css','./app.js','./core.mjs','./i18n.mjs','./vendor/qrcode.js','./icon.svg','./manifest.webmanifest','./locations.json'];
+const CACHE='visitor-navigation-v3';
+const FILES=['./','./index.html','./style.css','./language.css','./app.js','./core.mjs','./i18n.mjs','./vendor/qrcode.js','./icon.svg','./icon-192.png','./icon-512.png','./manifest.webmanifest','./locations.json'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('visitor-navigation-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('message',e=>{if(e.data?.type==='CHECK_READY')e.waitUntil(caches.open(CACHE).then(async c=>{const ready=(await Promise.all(FILES.map(f=>c.match(new URL(f,self.registration.scope).href)))).every(Boolean);e.ports[0]?.postMessage({ready});}));});
