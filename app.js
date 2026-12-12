@@ -1,5 +1,5 @@
-import {validateData,mapsUrl,publicLink} from './core.mjs';
-import {t,translatePage,setLanguage,getLanguage} from './i18n.mjs';
+import {validateData,mapsUrl,publicLink} from './core.mjs?v=4';
+import {t,translatePage,setLanguage,getLanguage} from './i18n.mjs?v=4';
 const $=s=>document.querySelector(s), form=$('#placeForm');
 let data={version:1,locations:[]}, published=data, draft=false, qrId='',qrBlob='', installPrompt;
 function notice(s){$('#notice').textContent=t(s);}
