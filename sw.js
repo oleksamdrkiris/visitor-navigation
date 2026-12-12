@@ -1,11 +1,11 @@
-importScripts('./validation.js?v=9');
+importScripts('./validation.js?v=11');
 const {validateData} = globalThis.SiteNavigatorData;
-const CACHE = 'visitor-navigation-v9';
+const CACHE = 'visitor-navigation-v11';
 const scope = self.registration.scope;
 const locationsUrl = new URL('locations.json', scope).href;
 const shellUrl = new URL('index.html', scope).href;
-const FILES = ['./', './index.html', './style.css?v=9', './app.js?v=9', './core.mjs?v=9',
-  './validation.js?v=9', './i18n.mjs?v=9', './vendor/qrcode.js?v=4', './icon.svg', './icon-192.png',
+const FILES = ['./', './index.html', './style.css?v=11', './app.js?v=11', './core.mjs?v=11',
+  './validation.js?v=11', './i18n.mjs?v=11', './icon-192.png',
   './icon-512.png', './manifest.webmanifest', './assets/company-logo.svg', './assets/company-mark.svg',
   './assets/NotoSans-Variable.ttf', './qr/print.html', './qr/app.svg', './qr/app.png'];
 
@@ -57,7 +57,7 @@ self.addEventListener('fetch', event => {
     const cache = await caches.open(CACHE);
     // QR links and bookmarked query strings all use the same complete app shell.
     const appPath = new URL('./', scope).pathname;
-    const isAppPage = url.pathname === appPath || url.pathname === new URL(shellUrl).pathname;
+    const isAppPage = url.pathname === appPath || url.pathname === new URL(shellUrl).pathname || url.pathname === new URL('welcome.html',scope).pathname;
     if (event.request.mode === 'navigate' && isAppPage) {
       const shell = await cache.match(shellUrl);
       if (shell) return shell;

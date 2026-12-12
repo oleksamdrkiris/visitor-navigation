@@ -1,41 +1,31 @@
-# Навигатор территории
+# Siechnice · Guest directions
 
-Статическое приложение для телефона: QR → список мест → точный вход → Google Карты. Нет сервера, аккаунтов посетителей или платных API. Четыре исходных места добавлены по ссылкам владельца: секретариат, кадры, логистика/сортовня, охрана растений. Внутренние подъезды и проходы требуют проверки на объекте.
+A company welcome page for visitors. One screen contains the official Siechnice logo, five language choices and four destinations. Each destination is a native link directly to Google Maps directions. No editor, account, tabs, search, intermediate destination screen, QR generator or local location drafts are part of the guest experience.
 
-Публичный адрес: https://oleksamdrkiris.github.io/visitor-navigation/
+Public entry: https://oleksamdrkiris.github.io/visitor-navigation/welcome.html
 
-Языки интерфейса и четырёх исходных мест: польский, украинский, английский, немецкий, испанский. Язык берётся из настроек браузера, при отсутствии совпадения — польский; ручной выбор сохраняется локально. Новые названия и инструкции пользователя сохраняются как введены и автоматически не переводятся.
+The single printed QR continues to use the permanent root address: https://oleksamdrkiris.github.io/visitor-navigation/
 
-Оформление использует визуальные параметры системы учёта проживания: шрифт PPO Noto Sans, цвета, размеры элементов и фирменные SVG Siechnice из её статических ресурсов. Шрифт и логотипы лежат в assets, лицензия шрифта — assets/OFL.txt. Они сохраняются для работы без сети. На главном экране — выбор места; сведения об офлайн-режиме и редактор — в разделе информации.
+## Content
 
-Для приложения используется ровно один общий QR: он открывает выбор языка и места. Печатный лист: qr/print.html. Генерация: `node generate-qr.mjs`. QR не меняется при добавлении мест.
+Four destination pins were provided by the owner: office/secretariat, human resources, logistics/sorting and plant protection. Change published coordinates and names in `locations.json` through GitHub. All guests receive the published file; the app never reads former local editor drafts. Existing four destination names and interface copy are translated into Polish, Ukrainian, English, German and Spanish. Names of newly added destinations need corresponding entries in `i18n.mjs`.
 
-## Запуск
+## Local preview and checks
 
-Установленный Node.js: `node server.mjs`, затем http://localhost:4173. Прямое открытие index.html с диска не поддерживается (модули и service worker). Для телефонов разместите по HTTPS, например GitHub Pages.
-
-## Добавление мест
-
-1. Откройте «Информация» → «Управление местами».
-2. Укажите название и координаты именно входа/ворот, инструкцию и при необходимости фото или схему до 2 МБ.
-3. Сохраните. Это местный черновик браузера, не изменение сайта для всех.
-4. Нажмите «Скачать locations.json для публикации» и замените locations.json в корне репозитория. После успешного развёртывания новые посетители получат новый список. Устройства без связи используют последний сохранённый список до следующего открытия с интернетом.
-5. Сохраняйте ID существующих мест при обновлении названия и инструкции.
-
-Редактор не является защищённой админ-панелью: любой может создать свой местный черновик. Изменять опубликованный список могут только пользователи с правом записи в GitHub. Не добавляйте конфиденциальную информацию: содержимое сайта доступно посетителям.
-
-## Публикация и QR
-
-GitHub Pages публикуется через GitHub Actions после проверок. В разделе «QR приложения» показывается единственный общий QR с постоянным адресом приложения. Его можно скачать в SVG; он формируется локально, без внешнего QR-сервиса. Сохраняйте белую защитную зону при печати. Отдельные QR для локаций не используются.
-
-QR кодирует постоянный URL, а не карту. Первый запуск на новом телефоне требует интернета. После успешного сохранения service worker приложение, опубликованные точки, инструкции и встроенные фото доступны без сети. Браузер может удалить данные; закрытый режим и запрет хранения могут мешать офлайн-работе. Смотрите статус под заголовком. На iPhone используйте «Поделиться → На экран Домой»; на Android возможна кнопка установки или меню браузера. Значок приложения использует фирменный знак Siechnice.
-
-Google Карты — внешняя навигация. Автомобильный офлайн-маршрут требует заранее скачанной области на телефоне посетителя, покрывающей весь путь. Пешеходные маршруты Google офлайн не поддерживает. Координаты не создают отсутствующие дороги: проверьте каждый подъезд на месте. Это приложение не прокладывает собственный маршрут по территории; для последнего участка добавьте сохранённую схему и инструкцию.
-
-## Проверка
+`node server.mjs` → http://localhost:4173/welcome.html
 
 `node --test tests/*.test.mjs`
 
-Перед печатью QR: проверить реальный URL, сканирование Android/iPhone, новый телефон с интернетом, повторный запуск в авиарежиме и реальный проезд к каждой точке. Пока места не добавлены, приложение показывает пустой список и не предлагает вымышленных маршрутов.
+GitHub Actions runs checks before publishing static files. `welcome.html` is generated from `index.html` during the build so both entries have exactly the same content.
 
-При изменении кода увеличьте версию CACHE в sw.js и версионные URL изменённых ресурсов. locations.json проверяется общим валидатором до записи в кеш: недопустимые координаты или структура не заменят последнюю рабочую копию. При зависшем соединении запрос переключается на сохранённые места через 3,5 секунды. Неудачная установка обновления сохраняет прежнюю рабочую версию. Зависимость QR: qrcode-generator 1.4.4 (MIT), исходник и лицензия в vendor.
+## One QR
+
+The only QR is `qr/app.svg`, with the same code also supplied as `qr/app.png`. A branded multilingual printable sheet is `qr/print.html`. `node generate-qr.mjs` regenerates the SVG and printable HTML. The QR does not change when destinations change. QR generation tools are not shipped in the visitor interface.
+
+## Offline behaviour
+
+After the first successful online visit, the service worker saves the guest page, published destinations, company logo, font and print sheet. A malformed location update cannot overwrite the last working copy. A stalled location request falls back to the saved file after 3.5 seconds. The app preserves only the language preference in local storage; it does not store the visitor's location.
+
+The first visit requires connectivity. Google Maps offline driving separately requires a downloaded area covering the route. Google walking directions do not work offline. Internal roads, vehicle access and the exact approach to entrances require an on-site check. This page opens Google Maps and does not provide its own map or turn-by-turn navigation.
+
+Brand SVGs and the Noto Sans font are in `assets`; the font license is `assets/OFL.txt`. Installation icons use the original company mark. When releasing code changes, update the service worker cache version and URLs of modified resources.

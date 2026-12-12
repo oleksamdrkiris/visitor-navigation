@@ -1,100 +1,35 @@
-// Each row: source text, Polish, Ukrainian, English, German, Spanish.
-const rows=[
-['Загружаем места…','Wczytywanie miejsc…','Завантажуємо місця…','Loading destinations…','Ziele werden geladen…','Cargando destinos…'],
-['Один QR для всего объекта. Откройте приложение, выберите язык и нужное место.','Jeden kod QR dla całego obiektu. Otwórz aplikację, wybierz język i miejsce.','Один QR для всього об’єкта. Відкрийте застосунок, виберіть мову й потрібне місце.','One QR code for the whole site. Open the app, choose your language and destination.','Ein QR-Code für das gesamte Gelände. Öffnen Sie die App und wählen Sie Sprache und Ziel.','Un QR para todo el recinto. Abre la aplicación, elige el idioma y el destino.'],
-['Места назначения','Miejsca docelowe','Місця призначення','Destinations','Ziele','Destinos'],
-['Места','Miejsca','Місця','Destinations','Ziele','Destinos'],
-['Информация','Informacje','Інформація','Information','Information','Información'],
-['Показать маршрут','Pokaż trasę','Показати маршрут','Show directions','Route anzeigen','Ver ruta'],
-['Начать маршрут','Rozpocznij trasę','Почати маршрут','Start directions','Route starten','Iniciar ruta'],
-['Точная точка назначения','Dokładny punkt docelowy','Точна точка призначення','Exact destination pin','Genauer Zielpunkt','Punto de destino exacto'],
-['Точка отмечена на карте. Откройте маршрут, чтобы добраться до выбранного места.','Punkt jest zaznaczony na mapie. Otwórz trasę, aby dotrzeć do wybranego miejsca.','Точку позначено на карті. Відкрийте маршрут, щоб дістатися вибраного місця.','The destination is pinned on the map. Open directions to get there.','Das Ziel ist auf der Karte markiert. Öffnen Sie die Route, um dorthin zu gelangen.','El destino está marcado en el mapa. Abre la ruta para llegar.'],
-['Маршрут откроется в Google Картах','Trasa otworzy się w Mapach Google','Маршрут відкриється в Google Картах','Directions will open in Google Maps','Die Route wird in Google Maps geöffnet','La ruta se abrirá en Google Maps'],
-['Язык','Język','Мова','Language','Sprache','Idioma'],
-['Навигатор территории','Nawigacja po obiekcie','Навігатор території','Site navigator','Geländenavigation','Navegación del recinto'],
-['Найдите нужный вход','Znajdź właściwe wejście','Знайдіть потрібний вхід','Find the right entrance','Den richtigen Eingang finden','Encuentra la entrada correcta'],
-['Проверяем офлайн-доступ…','Sprawdzanie dostępu offline…','Перевіряємо офлайн-доступ…','Checking offline availability…','Offline-Verfügbarkeit wird geprüft…','Comprobando acceso sin conexión…'],
-['ДОБРО ПОЖАЛОВАТЬ','WITAMY','ЛАСКАВО ПРОСИМО','WELCOME','WILLKOMMEN','BIENVENIDO'],
-['Куда вам нужно?','Dokąd chcesz dotrzeć?','Куди вам потрібно?','Where do you need to go?','Wohin möchten Sie?','¿Adónde necesitas ir?'],
-['Выберите место. Мы покажем точный вход и откроем маршрут.','Wybierz miejsce. Pokażemy właściwe wejście i otworzymy trasę.','Виберіть місце. Ми покажемо потрібний вхід і відкриємо маршрут.','Choose a destination. We will show the entrance and open directions.','Wählen Sie ein Ziel. Wir zeigen den Eingang und öffnen die Route.','Elige un destino. Mostraremos la entrada y abriremos la ruta.'],
-['Поиск места','Szukaj miejsca','Пошук місця','Search destinations','Ziel suchen','Buscar destino'],
-['Офис, склад, ворота…','Biuro, magazyn, brama…','Офіс, склад, ворота…','Office, warehouse, gate…','Büro, Lager, Tor…','Oficina, almacén, puerta…'],
-['Установить приложение','Zainstaluj aplikację','Встановити застосунок','Install app','App installieren','Instalar aplicación'],
-['Подготовьтесь к поездке без связи','Przygotuj się do podróży offline','Підготуйтеся до поїздки без зв’язку','Prepare for an offline visit','Besuch ohne Internet vorbereiten','Prepara tu visita sin conexión'],
-['Откройте приложение заранее. Для автомобильной навигации скачайте область в Google Картах. Если внутренних дорог нет на карте, следуйте инструкции места. Пешеходный маршрут Google без интернета недоступен.','Otwórz aplikację wcześniej. Do nawigacji samochodowej pobierz obszar w Mapach Google. Jeśli nie ma dróg wewnętrznych, korzystaj z instrukcji miejsca. Trasy piesze Google nie działają offline.','Відкрийте застосунок заздалегідь. Для автомобільної навігації завантажте область у Google Картах. Якщо внутрішніх доріг немає на карті, дотримуйтеся інструкцій місця. Пішохідні маршрути Google офлайн недоступні.','Open the app in advance. Download the area in Google Maps for offline driving. If internal roads are missing, follow the destination instructions. Google walking directions are unavailable offline.','Öffnen Sie die App vorab. Laden Sie das Gebiet in Google Maps für Autofahrten offline herunter. Fehlen interne Wege, folgen Sie den Zielhinweisen. Google-Fußgängerrouten sind offline nicht verfügbar.','Abre la aplicación con antelación. Descarga la zona en Google Maps para conducir sin conexión. Si faltan vías internas, sigue las instrucciones del destino. Las rutas a pie de Google no están disponibles sin conexión.'],
-['QR приложения','QR aplikacji','QR застосунку','App QR code','App-QR-Code','QR de la aplicación'],
-['Управление местами','Zarządzaj miejscami','Керування місцями','Manage destinations','Ziele verwalten','Gestionar destinos'],
-['Ваше местоположение не сохраняется.','Twoja lokalizacja nie jest zapisywana.','Ваше місцеперебування не зберігається.','Your location is not stored.','Ihr Standort wird nicht gespeichert.','Tu ubicación no se guarda.'],
-['НАСТРОЙКА','USTAWIENIA','НАЛАШТУВАННЯ','SETTINGS','EINSTELLUNGEN','AJUSTES'],
-['Добавьте места для посетителей','Dodaj miejsca dla gości','Додайте місця для відвідувачів','Add visitor destinations','Ziele für Besucher hinzufügen','Añade destinos para visitantes'],
-['Изменения здесь — черновик на этом устройстве. Чтобы их увидели все, скачайте locations.json и замените файл в репозитории GitHub.','Zmiany są szkicem na tym urządzeniu. Aby opublikować je dla wszystkich, pobierz locations.json i zastąp plik w repozytorium GitHub.','Зміни тут — чернетка на цьому пристрої. Щоб їх побачили всі, завантажте locations.json і замініть файл у репозиторії GitHub.','Changes here are a draft on this device. Download locations.json and replace the file in GitHub to publish them for everyone.','Änderungen sind ein Entwurf auf diesem Gerät. Laden Sie locations.json herunter und ersetzen Sie die Datei auf GitHub, um sie für alle zu veröffentlichen.','Los cambios son un borrador en este dispositivo. Descarga locations.json y reemplaza el archivo en GitHub para publicarlos para todos.'],
-['Название','Nazwa','Назва','Name','Name','Nombre'],['Категория','Kategoria','Категорія','Category','Kategorie','Categoría'],['Широта','Szerokość geograficzna','Широта','Latitude','Breitengrad','Latitud'],['Долгота','Długość geograficzna','Довгота','Longitude','Längengrad','Longitud'],
-['Например: офис, вход со двора','Np. biuro, wejście od dziedzińca','Наприклад: офіс, вхід із двору','Example: office, courtyard entrance','Beispiel: Büro, Eingang vom Hof','Ejemplo: oficina, entrada del patio'],
-['Офис / склад / парковка','Biuro / magazyn / parking','Офіс / склад / парковка','Office / warehouse / parking','Büro / Lager / Parkplatz','Oficina / almacén / aparcamiento'],
-['Поставьте метку у нужных ворот в Google Картах и скопируйте координаты. Не используйте координаты центра здания.','Zaznacz właściwą bramę w Mapach Google i skopiuj współrzędne. Nie używaj środka budynku.','Позначте потрібні ворота в Google Картах і скопіюйте координати. Не використовуйте центр будівлі.','Drop a pin at the correct gate in Google Maps and copy its coordinates. Avoid using the centre of the building.','Setzen Sie in Google Maps eine Markierung am richtigen Tor und kopieren Sie die Koordinaten. Verwenden Sie nicht die Gebäudemitte.','Coloca un marcador en la puerta correcta en Google Maps y copia las coordenadas. Evita el centro del edificio.'],
-['Как пройти или проехать','Jak dojść lub dojechać','Як пройти або проїхати','How to get there','Wegbeschreibung','Cómo llegar'],
-['После шлагбаума прямо 200 м, затем направо. Вход под синим козырьком.','Za szlabanem prosto 200 m, potem w prawo. Wejście pod niebieskim daszkiem.','Після шлагбаума прямо 200 м, потім праворуч. Вхід під синім козирком.','After the barrier, go straight for 200 m, then turn right. Entrance under the blue canopy.','Nach der Schranke 200 m geradeaus, dann rechts. Eingang unter dem blauen Vordach.','Tras la barrera, sigue recto 200 m y gira a la derecha. Entrada bajo la marquesina azul.'],
-['Фото входа или схема (до 2 МБ, хранится офлайн)','Zdjęcie wejścia lub plan (do 2 MB, dostępne offline)','Фото входу або схема (до 2 МБ, доступні офлайн)','Entrance photo or site plan (up to 2 MB, saved offline)','Eingangsfoto oder Lageplan (bis 2 MB, offline gespeichert)','Foto de entrada o plano (hasta 2 MB, guardado sin conexión)'],
-['Сохранить место в черновик','Zapisz miejsce w szkicu','Зберегти місце в чернетку','Save destination to draft','Ziel im Entwurf speichern','Guardar destino en borrador'],['Очистить форму','Wyczyść formularz','Очистити форму','Clear form','Formular leeren','Limpiar formulario'],
-['Скачать locations.json для публикации','Pobierz locations.json do publikacji','Завантажити locations.json для публікації','Download locations.json to publish','locations.json zur Veröffentlichung herunterladen','Descargar locations.json para publicar'],['Загрузить locations.json','Wczytaj locations.json','Імпортувати locations.json','Import locations.json','locations.json importieren','Importar locations.json'],
-['Удалить черновик и взять опубликованные места','Usuń szkic i przywróć opublikowane miejsca','Видалити чернетку й відновити опубліковані місця','Discard draft and load published destinations','Entwurf verwerfen und veröffentlichte Ziele laden','Descartar borrador y cargar destinos publicados'],
-['Закрыть ×','Zamknij ×','Закрити ×','Close ×','Schließen ×','Cerrar ×'],['Публичный адрес приложения','Publiczny adres aplikacji','Публічна адреса застосунку','Public app URL','Öffentliche App-Adresse','Dirección pública de la aplicación'],
-['После публикации укажите постоянный HTTPS-адрес. Один QR останется действующим при изменении списка мест.','Po publikacji wpisz stały adres HTTPS. QR pozostanie ten sam po zmianie listy miejsc.','Після публікації вкажіть постійну HTTPS-адресу. QR залишиться чинним після зміни списку місць.','After publishing, enter the permanent HTTPS URL. The QR stays valid when destinations change.','Geben Sie nach der Veröffentlichung die dauerhafte HTTPS-Adresse an. Der QR-Code bleibt bei Änderungen der Zielliste gültig.','Tras publicar, introduce la URL HTTPS permanente. El QR seguirá siendo válido al cambiar los destinos.'],
-['Создать QR','Utwórz QR','Створити QR','Create QR code','QR-Code erstellen','Crear QR'],['Скачать QR (SVG)','Pobierz QR (SVG)','Завантажити QR (SVG)','Download QR (SVG)','QR herunterladen (SVG)','Descargar QR (SVG)'],
-['Бюро / секретариат','Biuro / sekretariat','Бюро / секретаріат','Office / reception','Büro / Sekretariat','Oficina / secretaría'],['Кадры','Kadry','Відділ кадрів','Human resources','Personalabteilung','Recursos humanos'],['Логистика / сортовня','Logistyka / sortownia','Логістика / сортувальня','Logistics / sorting facility','Logistik / Sortieranlage','Logística / clasificación'],['Охрана растений','Ochrona roślin','Захист рослин','Plant protection','Pflanzenschutz','Protección vegetal'],
-['Администрация · Sekretariat','Administracja','Адміністрація','Administration','Verwaltung','Administración'],['Персонал · Kadry','Personel','Персонал','Personnel','Personal','Personal'],['Logistyka / sortownia','Logistyka / sortownia','Логістика / сортування','Logistics / sorting','Logistik / Sortierung','Logística / clasificación'],['Ochrona roślin','Ochrona roślin','Захист рослин','Plant protection','Pflanzenschutz','Protección vegetal'],
-['Показать вход и маршрут →','Pokaż wejście i trasę →','Показати вхід і маршрут →','Show entrance and directions →','Eingang und Route anzeigen →','Ver entrada y ruta →'],['Место назначения','Miejsce docelowe','Місце призначення','Destination','Ziel','Destino'],['← Все места','← Wszystkie miejsca','← Усі місця','← All destinations','← Alle Ziele','← Todos los destinos'],
-['Инструкция пока не добавлена.','Instrukcja nie została jeszcze dodana.','Інструкцію ще не додано.','Instructions have not been added yet.','Noch keine Wegbeschreibung vorhanden.','Aún no se han añadido instrucciones.'],
-['Точка назначения указана по ссылке, предоставленной администрацией объекта.','Punkt docelowy pochodzi z linku przekazanego przez administrację obiektu.','Точку призначення вказано за посиланням адміністрації об’єкта.','The destination pin was provided by site administration.','Der Zielpunkt wurde von der Standortverwaltung bereitgestellt.','El punto de destino fue facilitado por la administración del recinto.'],
-['Открыть маршрут в Google Картах ↗','Otwórz trasę w Mapach Google ↗','Відкрити маршрут у Google Картах ↗','Open directions in Google Maps ↗','Route in Google Maps öffnen ↗','Abrir ruta en Google Maps ↗'],['QR этого места','QR tego miejsca','QR цього місця','Destination QR code','QR-Code dieses Ziels','QR de este destino'],
-['Изменить','Edytuj','Змінити','Edit','Bearbeiten','Editar'],['Удалить','Usuń','Видалити','Delete','Löschen','Eliminar'],
-['Ничего не найдено. Попробуйте другое название.','Nic nie znaleziono. Spróbuj innej nazwy.','Нічого не знайдено. Спробуйте іншу назву.','No destinations found. Try another name.','Keine Ziele gefunden. Versuchen Sie einen anderen Namen.','No hay resultados. Prueba otro nombre.'],
-['Места пока не добавлены. Владелец объекта скоро укажет входы и маршруты.','Nie dodano jeszcze miejsc. Administrator wkrótce wskaże wejścia i trasy.','Місця ще не додано. Адміністратор незабаром вкаже входи й маршрути.','No destinations yet. Site administration will add entrances and directions.','Noch keine Ziele vorhanden. Die Verwaltung wird Eingänge und Routen hinzufügen.','Todavía no hay destinos. La administración añadirá entradas y rutas.'],
-['Черновик сохранён на этом устройстве. Скачайте locations.json для публикации всем посетителям.','Szkic zapisany na tym urządzeniu. Pobierz locations.json, aby opublikować zmiany dla wszystkich.','Чернетку збережено на цьому пристрої. Завантажте locations.json для публікації всім відвідувачам.','Draft saved on this device. Download locations.json to publish for all visitors.','Entwurf auf diesem Gerät gespeichert. Laden Sie locations.json zur Veröffentlichung herunter.','Borrador guardado en este dispositivo. Descarga locations.json para publicarlo.'],
-['Показан местный черновик. Для публикации скачайте locations.json.','Wyświetlany jest lokalny szkic. Aby opublikować, pobierz locations.json.','Показано місцеву чернетку. Для публікації завантажте locations.json.','Showing the local draft. Download locations.json to publish.','Lokaler Entwurf wird angezeigt. Zur Veröffentlichung locations.json herunterladen.','Se muestra el borrador local. Descarga locations.json para publicar.'],
-['Показан опубликованный список.','Wyświetlono opublikowaną listę.','Показано опублікований список.','Showing published destinations.','Veröffentlichte Ziele werden angezeigt.','Se muestran los destinos publicados.'],
-['Заменить местный черновик загруженным списком?','Zastąpić lokalny szkic wczytaną listą?','Замінити місцеву чернетку імпортованим списком?','Replace the local draft with the imported list?','Lokalen Entwurf durch importierte Liste ersetzen?','¿Reemplazar el borrador local con la lista importada?'],
-['Удалить местный черновик? Опубликованный список останется.','Usunąć lokalny szkic? Opublikowana lista pozostanie.','Видалити місцеву чернетку? Опублікований список залишиться.','Discard the local draft? Published destinations will remain.','Lokalen Entwurf verwerfen? Veröffentlichte Ziele bleiben erhalten.','¿Descartar el borrador local? Los destinos publicados se conservarán.'],
-['Удалить это место из черновика?','Usunąć to miejsce ze szkicu?','Видалити це місце з чернетки?','Delete this destination from the draft?','Dieses Ziel aus dem Entwurf löschen?','¿Eliminar este destino del borrador?'],
-['Проверьте данные: название, координаты, размер фото и формат файла.','Sprawdź dane: nazwę, współrzędne, rozmiar zdjęcia i format pliku.','Перевірте дані: назву, координати, розмір фото та формат файлу.','Check the name, coordinates, photo size and file format.','Prüfen Sie Name, Koordinaten, Fotogröße und Dateiformat.','Comprueba nombre, coordenadas, tamaño de foto y formato de archivo.'],
-['Укажите публичный HTTPS-адрес после размещения приложения.','Podaj publiczny adres HTTPS opublikowanej aplikacji.','Вкажіть публічну HTTPS-адресу опублікованого застосунку.','Enter the public HTTPS URL of the published app.','Geben Sie die öffentliche HTTPS-Adresse der veröffentlichten App ein.','Introduce la URL HTTPS pública de la aplicación publicada.'],
-['Эта точка не найдена в сохранённом списке. Выберите место из списка или откройте приложение при наличии связи.','Nie znaleziono tego punktu. Wybierz miejsce z listy lub otwórz aplikację online.','Цю точку не знайдено. Виберіть місце зі списку або відкрийте застосунок за наявності зв’язку.','This destination was not found. Choose from the list or reopen the app online.','Dieses Ziel wurde nicht gefunden. Wählen Sie aus der Liste oder öffnen Sie die App online.','No se encontró este destino. Elige uno de la lista o abre la aplicación con conexión.'],
-['Не удалось загрузить список мест. Попробуйте открыть приложение при наличии связи.','Nie udało się wczytać miejsc. Otwórz aplikację z dostępem do internetu.','Не вдалося завантажити місця. Відкрийте застосунок за наявності зв’язку.','Could not load destinations. Open the app with an internet connection.','Ziele konnten nicht geladen werden. Öffnen Sie die App mit Internetverbindung.','No se pudieron cargar los destinos. Abre la aplicación con conexión.'],
-['Местный черновик недоступен. Показан опубликованный список.','Lokalny szkic niedostępny. Wyświetlono opublikowaną listę.','Місцева чернетка недоступна. Показано опублікований список.','Local draft unavailable. Showing published destinations.','Lokaler Entwurf nicht verfügbar. Veröffentlichte Ziele werden angezeigt.','Borrador local no disponible. Se muestran los destinos publicados.'],
-['Браузер не поддерживает офлайн-сохранение','Przeglądarka nie obsługuje zapisu offline','Браузер не підтримує офлайн-збереження','Browser does not support offline storage','Browser unterstützt keine Offline-Speicherung','El navegador no admite almacenamiento sin conexión'],
-['Подготовка офлайн-доступа…','Przygotowywanie dostępu offline…','Підготовка офлайн-доступу…','Preparing offline access…','Offline-Zugriff wird vorbereitet…','Preparando acceso sin conexión…'],
-['Сохранено для офлайн-доступа','Zapisano do użytku offline','Збережено для офлайн-доступу','Saved for offline use','Für Offline-Nutzung gespeichert','Guardado para uso sin conexión'],
-['Без связи · сохранённая версия','Offline · zapisana wersja','Без зв’язку · збережена версія','Offline · saved version','Offline · gespeicherte Version','Sin conexión · versión guardada'],
-['Офлайн-копия ещё не готова','Kopia offline nie jest jeszcze gotowa','Офлайн-копія ще не готова','Offline copy is not ready yet','Offline-Kopie noch nicht bereit','La copia sin conexión aún no está lista'],
-['Офлайн-сохранение недоступно','Zapis offline niedostępny','Офлайн-збереження недоступне','Offline storage unavailable','Offline-Speicherung nicht verfügbar','Almacenamiento sin conexión no disponible']
-];
 const languages=['pl','uk','en','de','es'];
-let language='pl';try{language=localStorage.getItem('visitor-language')||navigator.language.split('-')[0];}catch{}if(!languages.includes(language))language='pl';
+const rows=[
+['ДОБРО ПОЖАЛОВАТЬ','WITAMY W SIECHNICACH','ЛАСКАВО ПРОСИМО','WELCOME TO SIECHNICE','WILLKOMMEN IN SIECHNICE','BIENVENIDO A SIECHNICE'],
+['Куда вам нужно?','Dokąd chcesz dotrzeć?','Куди вам потрібно?','Where are you heading?','Wohin möchten Sie?','¿Adónde quieres ir?'],
+['Выберите место — маршрут сразу откроется в Google Картах.','Wybierz miejsce — trasa otworzy się od razu w Mapach Google.','Виберіть місце — маршрут одразу відкриється в Google Картах.','Choose your destination to open directions in Google Maps.','Wählen Sie Ihr Ziel — die Route öffnet sich direkt in Google Maps.','Elige tu destino y abre la ruta directamente en Google Maps.'],
+['Навигация для гостей','Nawigacja dla gości','Навігація для гостей','Visitor directions','Navigation für Gäste','Navegación para visitantes'],
+['Места назначения','Miejsca docelowe','Місця призначення','Destinations','Ziele','Destinos'],
+['Открыть маршрут','Otwórz trasę','Відкрити маршрут','Open directions','Route öffnen','Abrir ruta'],
+['Бюро / секретариат','Biuro / sekretariat','Бюро / секретаріат','Office / reception','Büro / Sekretariat','Oficina / secretaría'],
+['Кадры','Kadry','Відділ кадрів','Human resources','Personalabteilung','Recursos humanos'],
+['Логистика / сортовня','Logistyka / sortownia','Логістика / сортувальня','Logistics / sorting facility','Logistik / Sortieranlage','Logística / clasificación'],
+['Охрана растений','Ochrona roślin','Захист рослин','Plant protection','Pflanzenschutz','Protección vegetal'],
+['Загружаем места…','Wczytywanie miejsc…','Завантажуємо місця…','Loading destinations…','Ziele werden geladen…','Cargando destinos…'],
+['Не удалось загрузить список мест. Попробуйте открыть приложение при наличии связи.','Nie udało się wczytać miejsc. Otwórz aplikację z dostępem do internetu.','Не вдалося завантажити місця. Відкрийте застосунок за наявності зв’язку.','Could not load destinations. Open the app with an internet connection.','Ziele konnten nicht geladen werden. Öffnen Sie die App mit Internetverbindung.','No se pudieron cargar los destinos. Abre la aplicación con conexión.']
+];
+let language='pl';
+try{language=localStorage.getItem('visitor-language')||navigator.language.split('-')[0];}catch{}
+if(!languages.includes(language))language='pl';
 const source=new Map();for(const row of rows)for(const text of row)if(!source.has(text))source.set(text,row);
 export const getLanguage=()=>language;
 export function t(text){return source.get(text)?.[languages.indexOf(language)+1]??text;}
 export function setLanguage(value){if(languages.includes(value)){language=value;try{localStorage.setItem('visitor-language',value);}catch{}document.documentElement.lang=value;}}
-const textSources = new WeakMap();
-const attributeSources = new WeakMap();
+const originals=new WeakMap();
 export function translatePage(){
-  document.documentElement.lang=language;
-  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
-  while(walker.nextNode()){
-    const node=walker.currentNode;
-    if(['SCRIPT','STYLE','OPTION'].includes(node.parentElement?.tagName))continue;
-    const current=node.textContent.trim();
-    if(!textSources.has(node)&&source.has(current))textSources.set(node,source.get(current)[0]);
-    if(textSources.has(node))node.textContent=node.textContent.replace(current,t(textSources.get(node)));
-  }
-  for(const node of document.querySelectorAll('[placeholder],[aria-label]')){
-    if(!attributeSources.has(node))attributeSources.set(node,{});
-    const originals=attributeSources.get(node);
-    for(const attribute of ['placeholder','aria-label']){
-      const current=node.getAttribute(attribute);
-      if(current===null)continue;
-      if(!originals[attribute])originals[attribute]=source.get(current)?.[0]??current;
-      node.setAttribute(attribute,t(originals[attribute]));
-    }
-  }
-  document.title=t('Навигатор территории');
+ document.documentElement.lang=language;
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ while(walker.nextNode()){
+  const node=walker.currentNode;if(['SCRIPT','STYLE'].includes(node.parentElement?.tagName))continue;
+  const text=node.textContent.trim();
+  if(!originals.has(node)&&source.has(text))originals.set(node,source.get(text)[0]);
+  if(originals.has(node))node.textContent=node.textContent.replace(text,t(originals.get(node)));
+ }
+ document.querySelector('.destinations')?.setAttribute('aria-label',t('Места назначения'));
+ document.title='Siechnice · '+t('Навигация для гостей');
 }
