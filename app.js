@@ -1,5 +1,5 @@
-import {validateData,mapsUrl} from './core.mjs?v=14';
-import {t,translatePage,setLanguage,getLanguage} from './i18n.mjs?v=14';
+import {validateData,mapsUrl} from './core.mjs?v=15';
+import {t,translatePage,setLanguage,getLanguage} from './i18n.mjs?v=15';
 
 const places=document.querySelector('#places');
 let data={version:1,locations:[]};
@@ -41,4 +41,4 @@ try{
 }catch{const notice=document.querySelector('#notice');notice.textContent=t('Не удалось загрузить список мест. Попробуйте открыть приложение при наличии связи.');notice.hidden=false;}
 loading=false;render();
 // Guests only see published destinations. Old local editor drafts are never read.
-if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=14').catch(()=>{});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=15').catch(()=>{});
