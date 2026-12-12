@@ -1,6 +1,6 @@
 # Siechnice · Guest directions
 
-A company welcome page for visitors. One screen contains the official Siechnice logo, five language choices and four destinations. Each destination is a native link directly to Google Maps directions. No editor, account, tabs, search, intermediate destination screen, QR generator or local location drafts are part of the guest experience.
+A company welcome page for visitors. One screen contains the official Siechnice logo, five language choices and four destinations. Each destination is a native link directly to Google Maps directions, present in the initial HTML response and usable even before JavaScript loads or when JavaScript is unavailable. No editor, account, tabs, search, intermediate destination screen, QR generator or local location drafts are part of the guest experience.
 
 Public entry: https://oleksamdrkiris.github.io/visitor-navigation/visit.html
 
@@ -12,11 +12,13 @@ Four destination pins were provided by the owner: office/secretariat, human reso
 
 ## Local preview and checks
 
-`node server.mjs` → http://localhost:4173/welcome.html
+`node render-page.mjs index.html` refreshes the local static links after editing destinations.
+
+`node server.mjs` → http://localhost:4173/visit.html
 
 `node --test tests/*.test.mjs`
 
-GitHub Actions runs checks before publishing static files. `welcome.html` is generated from `index.html` during the build so both entries have exactly the same content.
+GitHub Actions runs checks before publishing static files. It renders all three HTML entry points from the same template and validated locations. The static native links, embedded initial data and background refresh therefore use one source of truth. Empty or malformed destination publications fail the build instead of replacing the working site.
 
 ## One QR
 
@@ -28,6 +30,6 @@ After the first successful online visit, the service worker saves the guest page
 
 The first visit requires connectivity. Google Maps offline driving separately requires a downloaded area covering the route. Google walking directions do not work offline. Internal roads, vehicle access and the exact approach to entrances require an on-site check. This page opens Google Maps and does not provide its own map or turn-by-turn navigation.
 
-Brand SVGs and the Noto Sans font are in `assets`; the font license is `assets/OFL.txt`. Installation icons use the original company mark. When releasing code changes, update the service worker cache version and URLs of modified resources.
+Brand SVGs and the Noto Sans font are in `assets`; the font license is `assets/OFL.txt`. The guest page and print sheet use NotoSans-Guest.woff2 (277,832 bytes), preserving variable weights and Latin/Cyrillic characters for the five interface languages; the original TTF remains as a source asset. Installation icons use the original company mark. When releasing code changes, update the service worker cache version and URLs of modified resources.
 
 The visitor layout uses large, full-width direct route links and readable type. No 3D scene, animation or rendering engine is loaded or published.

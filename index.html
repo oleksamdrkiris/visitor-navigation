@@ -9,7 +9,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/company-mark.svg">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <link rel="stylesheet" href="style.css?v=15">
+  <link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
   <div class="page">
@@ -30,11 +30,19 @@
       </section>
       <section class="destinations" aria-label="Miejsca docelowe">
         <div id="notice" role="status" hidden></div>
-        <div id="places" aria-busy="true"></div>
+        <div id="places"><!-- destinations:start -->
+<a class="destination" href="https://www.google.com/maps/dir/?api=1&amp;destination=51.0173043%2C17.1570789&amp;travelmode=driving&amp;dir_action=navigate" target="_blank" rel="noopener"><span class="marker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5h10v16M14 10h6v11M2 21h20M7 9h4M7 13h4M7 17h4M17 14h1M17 18h1"/></svg></span><span class="destination-label"><strong class="destination-name">Biuro / sekretariat</strong> <span class="destination-caption">Otwórz trasę</span></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a>
+<a class="destination" href="https://www.google.com/maps/dir/?api=1&amp;destination=51.0173596%2C17.1542505&amp;travelmode=driving&amp;dir_action=navigate" target="_blank" rel="noopener"><span class="marker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/><circle cx="9" cy="7" r="4"/></svg></span><span class="destination-label"><strong class="destination-name">Kadry</strong> <span class="destination-caption">Otwórz trasę</span></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a>
+<a class="destination" href="https://www.google.com/maps/dir/?api=1&amp;destination=51.0184152%2C17.1540701&amp;travelmode=driving&amp;dir_action=navigate" target="_blank" rel="noopener"><span class="marker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 3h14v14H1zM15 8h4l3 5v4h-7M1 17h2M8 17h8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span><span class="destination-label"><strong class="destination-name">Logistyka / sortownia</strong> <span class="destination-caption">Otwórz trasę</span></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a>
+<a class="destination" href="https://www.google.com/maps/dir/?api=1&amp;destination=51.0208759%2C17.1510784&amp;travelmode=driving&amp;dir_action=navigate" target="_blank" rel="noopener"><span class="marker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V11M12 16C4 16 3 12 3 7c7 0 9 3 9 9ZM12 12c0-6 3-9 9-9 0 6-3 9-9 9Z"/></svg></span><span class="destination-label"><strong class="destination-name">Ochrona roślin</strong> <span class="destination-caption">Otwórz trasę</span></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a>
+<!-- destinations:end --></div>
       </section>
     </main>
     <footer><span>Siechnice</span><span class="footer-dot" aria-hidden="true">·</span><span>Nawigacja dla gości</span></footer>
   </div>
-  <script type="module" src="app.js?v=15"></script>
+  <!-- initial-data:start -->
+<script type="application/json" id="initial-locations">{"version":1,"locations":[{"id":"sekretariat","name":"Бюро / секретариат","category":"Администрация · Sekretariat","lat":51.0173043,"lng":17.1570789,"instructions":"Точка назначения указана по ссылке, предоставленной администрацией объекта.","photo":""},{"id":"kadry","name":"Кадры","category":"Персонал · Kadry","lat":51.0173596,"lng":17.1542505,"instructions":"Точка назначения указана по ссылке, предоставленной администрацией объекта.","photo":""},{"id":"logistyka-sortownia","name":"Логистика / сортовня","category":"Logistyka / sortownia","lat":51.0184152,"lng":17.1540701,"instructions":"Точка назначения указана по ссылке, предоставленной администрацией объекта.","photo":""},{"id":"ochrona-roslin","name":"Охрана растений","category":"Ochrona roślin","lat":51.0208759,"lng":17.1510784,"instructions":"Точка назначения указана по ссылке, предоставленной администрацией объекта.","photo":""}]}</script>
+<!-- initial-data:end -->
+  <script type="module" src="app.js?v=16"></script>
 </body>
 </html>

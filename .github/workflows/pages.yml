@@ -24,9 +24,10 @@ jobs:
       - run: node --test tests/*.test.mjs
       - run: |
           mkdir site
-          cp index.html style.css app.js core.mjs validation.js i18n.mjs sw.js icon-192.png icon-512.png manifest.webmanifest locations.json site/
-          cp index.html site/welcome.html
-          cp index.html site/visit.html
+          node render-page.mjs site/index.html
+          cp style.css app.js core.mjs guest-content.mjs validation.js i18n.mjs sw.js icon-192.png icon-512.png manifest.webmanifest locations.json site/
+          cp site/index.html site/welcome.html
+          cp site/index.html site/visit.html
           cp -r qr site/
           cp -r assets site/
       - uses: actions/configure-pages@v5

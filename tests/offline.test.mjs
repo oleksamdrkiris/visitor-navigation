@@ -46,11 +46,11 @@ async function worker() {
   return {lifecycle,request,ready,stored,deleted,setMode:value=>mode=value};
 }
 test('Complete branding, locations and QR navigation remain available offline',async()=>{
-  const app=await worker();await app.lifecycle('install');assert.equal(await app.ready(),true);assert.equal(app.stored.size,17);
+  const app=await worker();await app.lifecycle('install');assert.equal(await app.ready(),true);assert.equal(app.stored.size,18);
   app.setMode('offline');
   assert.equal((await (await app.request('locations.json')).json()).locations[0].lat,51.1);
   const shell=await app.request('?from=qr','navigate');assert.match(await shell.text(),/index.html/);
-  for(const name of ['assets/company-logo.svg','assets/NotoSans-Variable.ttf'])assert.equal((await app.request(name)).status,200);
+  for(const name of ['assets/company-logo.svg','assets/NotoSans-Guest.woff2','guest-content.mjs?v=16'])assert.equal((await app.request(name)).status,200);
   const print=await app.request('qr/print.html?print=1','navigate');assert.match(await print.text(),/qr\/print.html/);
 });
 test('Invalid coordinates cannot overwrite the last working offline locations',async()=>{
