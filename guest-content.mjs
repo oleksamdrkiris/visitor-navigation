@@ -1,5 +1,5 @@
-import {validateData,mapsUrl} from './core.mjs?v=20';
-import {translate} from './i18n.mjs?v=20';
+import {validateData,mapsUrl} from './core.mjs?v=21';
+import {translate} from './i18n.mjs?v=21';
 
 export function escapeHtml(value){return String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');}
 const shapes={
