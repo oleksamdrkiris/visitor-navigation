@@ -1,6 +1,6 @@
-import {validateData} from './core.mjs?v=19';
-import {renderDestinations,splitDestinations} from './guest-content.mjs?v=19';
-import {t,translatePage,setLanguage,getLanguage} from './i18n.mjs?v=19';
+import {validateData} from './core.mjs?v=20';
+import {renderDestinations,splitDestinations} from './guest-content.mjs?v=20';
+import {t,translatePage,setLanguage,getLanguage} from './i18n.mjs?v=20';
 
 const places=document.querySelector('#places');
 let data={version:1,locations:[]};
@@ -28,4 +28,4 @@ async function refresh(){
  }finally{clearTimeout(timeout);}
 }
 refresh();
-if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=19').catch(()=>{});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=20').catch(()=>{});
