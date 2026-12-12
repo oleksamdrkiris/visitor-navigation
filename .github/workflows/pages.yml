@@ -24,11 +24,9 @@ jobs:
       - run: node --test tests/*.test.mjs
       - run: |
           mkdir site
-          cp index.html style.css app.js core.mjs validation.js i18n.mjs sw.js scene.mjs icon-192.png icon-512.png manifest.webmanifest locations.json site/
+          cp index.html style.css app.js core.mjs validation.js i18n.mjs sw.js icon-192.png icon-512.png manifest.webmanifest locations.json site/
           cp index.html site/welcome.html
           cp index.html site/visit.html
-          mkdir site/vendor
-          cp vendor/three.module.js vendor/three.core.js vendor/THREE-LICENSE.txt site/vendor/
           cp -r qr site/
           cp -r assets site/
       - uses: actions/configure-pages@v5

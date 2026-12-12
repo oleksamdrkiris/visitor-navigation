@@ -1,4 +1,4 @@
-import './validation.js?v=12';
+import './validation.js?v=14';
 export const validateData = globalThis.SiteNavigatorData.validateData;
 export function mapsUrl(p) {
   return 'https://www.google.com/maps/dir/?'+new URLSearchParams({api:'1',destination:`${p.lat},${p.lng}`,travelmode:'driving',dir_action:'navigate'});

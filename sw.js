@@ -1,14 +1,13 @@
-importScripts('./validation.js?v=12');
+importScripts('./validation.js?v=14');
 const {validateData} = globalThis.SiteNavigatorData;
-const CACHE = 'visitor-navigation-v12';
+const CACHE = 'visitor-navigation-v14';
 const scope = self.registration.scope;
 const locationsUrl = new URL('locations.json', scope).href;
 const shellUrl = new URL('index.html', scope).href;
-const FILES = ['./', './index.html', './style.css?v=12', './app.js?v=12', './core.mjs?v=12',
-  './validation.js?v=12', './i18n.mjs?v=12', './icon-192.png',
+const FILES = ['./', './index.html', './style.css?v=14', './app.js?v=14', './core.mjs?v=14',
+  './validation.js?v=14', './i18n.mjs?v=14', './icon-192.png',
   './icon-512.png', './manifest.webmanifest', './assets/company-logo.svg', './assets/company-mark.svg',
-  './assets/NotoSans-Variable.ttf', './qr/print.html', './qr/app.svg', './qr/app.png',
-  './scene.mjs?v=12', './vendor/three.module.js', './vendor/three.core.js'];
+  './assets/NotoSans-Variable.ttf', './qr/print.html', './qr/app.svg', './qr/app.png'];
 
 async function loadLocations() {
   const controller = new AbortController();

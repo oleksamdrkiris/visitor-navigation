@@ -30,6 +30,4 @@ The first visit requires connectivity. Google Maps offline driving separately re
 
 Brand SVGs and the Noto Sans font are in `assets`; the font license is `assets/OFL.txt`. Installation icons use the original company mark. When releasing code changes, update the service worker cache version and URLs of modified resources.
 
-## Live 3D welcome scene
-
-The decorative WebGL scene is built in scene.mjs with locally hosted Three.js 0.180.0 (MIT). It contains eight connected industrial glass roof bays, crop rows and volumetric tomatoes. The camera, tomatoes and leaves animate using elapsed time. Rendering pauses offscreen or in hidden tabs, pixel ratio is capped at 1.5, and reduced-motion preferences are respected. Route links load independently. All 3D modules are saved by the service worker for subsequent offline visits. This is a stylized illustration, not a surveyed plan of the site. No generated bitmap is used in the scene.
+The visitor layout uses large, full-width direct route links and readable type. No 3D scene, animation or rendering engine is loaded or published.
