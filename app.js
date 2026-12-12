@@ -1,11 +1,11 @@
-import {validateData} from './core.mjs?v=17';
-import {renderDestinations} from './guest-content.mjs?v=17';
-import {t,translatePage,setLanguage,getLanguage} from './i18n.mjs?v=17';
+import {validateData} from './core.mjs?v=19';
+import {renderDestinations,splitDestinations} from './guest-content.mjs?v=19';
+import {t,translatePage,setLanguage,getLanguage} from './i18n.mjs?v=19';
 
 const places=document.querySelector('#places');
 let data={version:1,locations:[]};
 try{data=validateData(JSON.parse(document.querySelector('#initial-locations').textContent));}catch{}
-function render(){places.innerHTML=renderDestinations(data,getLanguage());}
+function render(){const groups=splitDestinations(data);places.innerHTML=renderDestinations(groups.main,getLanguage());document.querySelector('#greenhouse-places').innerHTML=renderDestinations(groups.greenhouses,getLanguage());}
 function syncLanguage(){
  for(const button of document.querySelectorAll('[data-language]')){
   const active=button.dataset.language===getLanguage();button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));
@@ -28,4 +28,4 @@ async function refresh(){
  }finally{clearTimeout(timeout);}
 }
 refresh();
-if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=17').catch(()=>{});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=19').catch(()=>{});

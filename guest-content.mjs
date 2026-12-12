@@ -1,5 +1,5 @@
-import {validateData,mapsUrl} from './core.mjs?v=17';
-import {translate} from './i18n.mjs?v=17';
+import {validateData,mapsUrl} from './core.mjs?v=19';
+import {translate} from './i18n.mjs?v=19';
 
 export function escapeHtml(value){return String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');}
 const shapes={
@@ -11,6 +11,12 @@ const shapes={
 };
 function icon(name){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(shapes[name]||shapes.pin).map(shape=>{if(shape.startsWith('circle:')){const [cx,cy,r]=shape.slice(7).split(',');return `<circle cx="${cx}" cy="${cy}" r="${r}"/>`;}return `<path d="${shape}"/>`;}).join('')+'</svg>';}
 export function renderDestinations(data,locale='pl'){
- return validateData(data).locations.map(place=>`<a class="destination" href="${escapeHtml(mapsUrl(place))}" target="_blank" rel="noopener"><span class="marker">${icon(place.id)}</span><span class="destination-label"><strong class="destination-name">${escapeHtml(translate(place.name,locale))}</strong> <span class="destination-caption">${escapeHtml(translate(place.id==='kadry'?'IT · Легализация · Рекрутация':'Открыть маршрут',locale))}</span></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a>`).join('\n');
+ return validateData(data).locations.map(place=>{
+  const greenhouse=place.id.match(/^greenhouse-([1-6])$/);
+  const number=greenhouse?Number(greenhouse[1]):null;
+  const caption=number?(number<=2?'Общий вход 1–2':number<=4?'Общий вход 3–4':'Вход в теплицу'):(place.id==='kadry'?'IT · Легализация · Рекрутация':'Открыть маршрут');
+  return `<a class="destination" href="${escapeHtml(mapsUrl(place))}" target="_blank" rel="noopener"><span class="marker" aria-hidden="true">${number?`<span class="entrance-number">${number}</span>`:icon(place.id)}</span><span class="destination-label"><strong class="destination-name">${escapeHtml(translate(place.name,locale))}</strong> <span class="destination-caption">${escapeHtml(translate(caption,locale))}</span></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a>`;
+ }).join('\n');
 }
+export function splitDestinations(data){const checked=validateData(data);return{main:{version:1,locations:checked.locations.filter(place=>!/^greenhouse-[1-6]$/.test(place.id))},greenhouses:{version:1,locations:checked.locations.filter(place=>/^greenhouse-[1-6]$/.test(place.id))}};}
 export function serializeData(data){return JSON.stringify(validateData(data)).replaceAll('<','\\u003c').replaceAll('>','\\u003e').replaceAll('&','\\u0026');}

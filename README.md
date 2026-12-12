@@ -1,6 +1,6 @@
 # Siechnice · Guest directions
 
-A company welcome page for visitors. One screen contains the official Siechnice logo, five language choices and four destinations. Each destination is a native link directly to Google Maps directions, present in the initial HTML response and usable even before JavaScript loads or when JavaScript is unavailable. No editor, account, tabs, search, intermediate destination screen, QR generator or local location drafts are part of the guest experience.
+A company welcome page for visitors. It contains the official Siechnice logo, five language choices, four main destinations and a native expandable "Find a greenhouse" button containing entrances 1–6. Each destination is a native link directly to Google Maps directions, present in the initial HTML response and usable even before JavaScript loads or when JavaScript is unavailable. No editor, account, tabs, text search, intermediate destination screen, QR generator or local location drafts are part of the guest experience.
 
 Public entry: https://oleksamdrkiris.github.io/visitor-navigation/visit.html
 
@@ -8,7 +8,7 @@ The single printed QR continues to use the permanent root address: https://oleks
 
 ## Content
 
-Four destination pins were provided by the owner: office/secretariat, human resources, logistics/sorting and plant protection. Change published coordinates and names in `locations.json` through GitHub. All guests receive the published file; the app never reads former local editor drafts. Existing four destination names and interface copy are translated into Polish, Ukrainian, English, German and Spanish. Names of newly added destinations need corresponding entries in `i18n.mjs`.
+Four destination pins were provided by the owner: office/secretariat, human resources, logistics/sorting and plant protection. Six greenhouse entrance mappings were copied from Hydra's Siechnice module; source links and verified blob SHA are recorded in docs/greenhouse-entrances.md. Entrances 1/2 share one mapped point, as do entrances 3/4. The greenhouse section stays closed until selected, and works without JavaScript. Change published coordinates and names in `locations.json` through GitHub. All guests receive the published file; the app never reads former local editor drafts. All ten destination names and interface copy are translated into Polish, Ukrainian, English, German and Spanish. Names of newly added destinations need corresponding entries in `i18n.mjs`.
 
 ## Local preview and checks
 
