@@ -1,11 +1,11 @@
-importScripts('./validation.js?v=21');
+importScripts('./validation.js?v=22');
 const {validateData} = globalThis.SiteNavigatorData;
-const CACHE = 'visitor-navigation-v21';
+const CACHE = 'visitor-navigation-v22';
 const scope = self.registration.scope;
 const locationsUrl = new URL('locations.json', scope).href;
 const shellUrl = new URL('index.html', scope).href;
-const FILES = ['./', './index.html', './style.css?v=21', './app.js?v=21', './core.mjs?v=21', './guest-content.mjs?v=21',
-  './validation.js?v=21', './i18n.mjs?v=21', './icon-192.png',
+const FILES = ['./', './index.html', './style.css?v=22', './app.js?v=22', './core.mjs?v=22', './guest-content.mjs?v=22',
+  './validation.js?v=22', './i18n.mjs?v=22', './icon-192.png',
   './icon-512.png', './manifest.webmanifest', './assets/company-logo.svg', './assets/company-mark.svg',
   './assets/NotoSans-Guest.woff2', './qr/print.html', './qr/app.svg', './qr/app.png'];
 
